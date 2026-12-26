@@ -1,0 +1,65 @@
+#!/usr/bin/env python
+
+from collections import Counter
+import sys
+
+
+WAYPOINTS = 'roygbv'
+START = 0
+
+
+def solve1(filename: str) -> int:
+    with open(filename) as file:
+        program = file.read().strip()
+    pos = START
+    total_distance = 0
+    for instruction in program:
+        target = WAYPOINTS.find(instruction)
+        if target != pos:
+            total_distance += target - pos
+        if target >= pos:
+            total_distance += len(WAYPOINTS)
+        pos = target
+    return total_distance
+
+
+def solve2(filename: str) -> int:
+    with open(filename) as file:
+        program = file.read().strip()
+    counter = Counter(program)
+    total_distance = 0
+    gap = 0
+    for target in range(0, -len(WAYPOINTS), -1):
+        waypoint = WAYPOINTS[target]
+        count = counter[waypoint]
+        if count == 0:
+            gap += 1
+            continue
+        total_distance += 6 * count - gap
+        if target != START:
+            total_distance -= 1
+        gap = 0
+    return total_distance
+
+
+def usage():
+    print(f"usage: {sys.argv[0]} 1|2 FILE")
+
+
+def main():
+    if len(sys.argv) != 3:
+        return usage()
+
+    part = sys.argv[1]
+    filename = sys.argv[2]
+
+    if part == '1':
+        print(solve1(filename))
+    elif part == '2':
+        print(solve2(filename))
+    else:
+        return usage()
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,48 @@
+#!/usr/bin/env python
+
+from collections import Counter
+import math
+import sys
+
+
+def solve1(filename: str) -> int:
+    with open(filename) as file:
+        nums = [int(line.strip()) for line in file.readlines() if line.strip()]
+    most_common = Counter(nums).most_common(n=3)
+    product = 1
+    for factor in most_common:
+        product *= factor[0]
+    return product
+
+
+def solve2(filename: str) -> int:
+    with open(filename) as file:
+        nums = [int(line.strip()) for line in file.readlines() if line.strip()]
+    most_common = Counter(nums).most_common()
+    product = 1
+    for factor in most_common[-3:]:
+        product *= factor[0]
+    return product
+
+
+def usage():
+    print(f"usage: {sys.argv[0]} 1|2 FILE")
+
+
+def main():
+    if len(sys.argv) != 3:
+        return usage()
+
+    part = sys.argv[1]
+    filename = sys.argv[2]
+
+    if part == '1':
+        print(solve1(filename))
+    elif part == '2':
+        print(solve2(filename))
+    else:
+        return usage()
+
+
+if __name__ == '__main__':
+    main()
